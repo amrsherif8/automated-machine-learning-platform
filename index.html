@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoML Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">MACHINE LEARNING WORKSPACE</p>
+      <h1>AutoML Engine</h1>
+      <p class="subtitle">Upload a dataset, choose what to predict, train models, and test predictions.</p>
+      <div class="server-row">
+        <label for="apiUrl">Backend URL</label>
+        <input id="apiUrl" value="http://127.0.0.1:8000" />
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="step">01</div>
+      <div class="panel-content">
+        <h2>Upload dataset</h2>
+        <p class="muted">Supported formats: CSV, JSON, XLS, XLSX.</p>
+        <div class="inline">
+          <input type="file" id="datasetFile" accept=".csv,.json,.xls,.xlsx" />
+          <button id="uploadBtn">Upload dataset</button>
+        </div>
+        <p id="uploadStatus" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="targetPanel">
+      <div class="step">02</div>
+      <div class="panel-content">
+        <h2>Choose what to predict</h2>
+        <p class="muted">Select the target column. The suggested task is inferred from its values, but you can change it.</p>
+        <div class="form-grid">
+          <label>Target column
+            <select id="targetSelect"></select>
+          </label>
+          <label>Machine learning task
+            <select id="taskSelect">
+              <option value="regression">Regression — predict a number</option>
+              <option value="classification">Classification — predict a category</option>
+            </select>
+          </label>
+        </div>
+        <button id="trainBtn">Train models</button>
+        <p id="trainStatus" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="datePanel">
+      <div class="step">!</div>
+      <div class="panel-content">
+        <h2>Configure date columns</h2>
+        <p class="muted">The backend found date columns. Choose whether to extract date features or ignore each column.</p>
+        <div id="dateChoices" class="form-grid"></div>
+        <button id="continueDateBtn">Continue training</button>
+        <p id="dateStatus" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="referencePanel">
+      <div class="step">!</div>
+      <div class="panel-content">
+        <h2>Date prediction option</h2>
+        <p class="muted">Choose a reference date to predict the gap in days, or choose none to predict an absolute date.</p>
+        <label>Reference column
+          <select id="referenceSelect"></select>
+        </label>
+        <button id="continueReferenceBtn">Continue training</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="resultsPanel">
+      <div class="step">03</div>
+      <div class="panel-content">
+        <h2>Training results</h2>
+        <div id="modelSummary" class="summary"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Metrics</th></tr></thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="predictPanel">
+      <div class="step">04</div>
+      <div class="panel-content">
+        <h2>Try a prediction</h2>
+        <p class="muted">Enter values for the features used during training. Do not include the target column.</p>
+        <div id="predictionFields" class="form-grid"></div>
+        <button id="predictBtn">Predict</button>
+        <div id="predictionResult" class="prediction-result" aria-live="polite"></div>
+        <p id="predictStatus" class="status"></p>
+      </div>
+    </section>
+
+    <footer>First-version testing interface · FastAPI backend</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
